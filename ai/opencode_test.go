@@ -6,7 +6,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
-	"sync"
 	"testing"
 
 	"github.com/Chocapikk/cewlai/crawler"
@@ -16,9 +15,7 @@ import (
 // the opencodeProvider against the same wire protocol opencode exposes.
 type fakeOpenCodeServer struct {
 	t       *testing.T
-	mu      sync.Mutex
 	message string
-	parts   []map[string]interface{}
 	// optional hook to inspect the received request body.
 	onMessage func(body map[string]interface{})
 
